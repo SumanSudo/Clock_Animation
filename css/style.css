@@ -1,0 +1,100 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+.clock {
+  width: 350px;
+  height: 350px;
+  border: 10px solid #222;
+  border-radius: 50%;
+  position: relative;
+  background: white;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Clock Numbers */
+.number {
+  position: absolute;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.number-12 {
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.number-3 {
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.number-6 {
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.number-9 {
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Common Hand Styles */
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  border-radius: 10px;
+}
+
+/* Hour Hand */
+.hour {
+  width: 8px;
+  height: 80px;
+  background-color: #222;
+  margin-left: -4px;
+}
+
+/* Minute Hand */
+.minute {
+  width: 6px;
+  height: 110px;
+  background-color: #444;
+  margin-left: -3px;
+}
+
+/* Second Hand */
+.second {
+  width: 3px;
+  height: 130px;
+  background-color: red;
+  margin-left: -1.5px;
+}
+
+/* Center Dot */
+.center-dot {
+  width: 16px;
+  height: 16px;
+  background-color: #222;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

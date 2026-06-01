@@ -1,100 +1,221 @@
-* {
+/* ── Reset ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* ── Tokens ──────────────────────────────────────── */
+:root {
+  --face-bg: #ffffff;
+  --face-border: #d4d0c8;
+  --tick-major: #555550;
+  --tick-minor: #ccccc8;
+  --num-color: #333330;
+  --hand-hour: #222220;
+  --hand-min: #555550;
+  --hand-sec: #c0392b;
+  --dot-bg: #222220;
+  --page-bg: #f0ede6;
+  --text-muted: #888880;
+  --btn-border: #ccccc8;
+  --btn-hover: #e8e5de;
+}
+
+body.dark {
+  --face-bg: #1a1a26;
+  --face-border: #3a3a4e;
+  --tick-major: #aaaacc;
+  --tick-minor: #3a3a4e;
+  --num-color: #ccccee;
+  --hand-hour: #e0e0f0;
+  --hand-min: #9999bb;
+  --hand-sec: #e24b4a;
+  --dot-bg: #e0e0f0;
+  --page-bg: #0f0f1a;
+  --text-muted: #6666aa;
+  --btn-border: #3a3a4e;
+  --btn-hover: #1e1e30;
+}
+
+/* ── Layout ──────────────────────────────────────── */
 body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #f4f4f4;
-  font-family: Arial, sans-serif;
+  background-color: var(--page-bg);
+  font-family: "DM Mono", monospace;
+  transition: background-color 0.4s ease;
 }
 
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ── Clock face ──────────────────────────────────── */
 .clock {
-  width: 350px;
-  height: 350px;
-  border: 10px solid #222;
+  width: 300px;
+  height: 300px;
   border-radius: 50%;
   position: relative;
-  background: white;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+  background: var(--face-bg);
+  border: 1.5px solid var(--face-border);
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
 }
 
-/* Clock Numbers */
-.number {
+/* ── Tick marks ──────────────────────────────────── */
+.tick {
   position: absolute;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-.number-12 {
-  top: 15px;
   left: 50%;
-  transform: translateX(-50%);
+  top: 0;
+  transform-origin: 0 150px;
+  width: 2px;
+  margin-left: -1px;
+  padding-top: 10px;
 }
 
-.number-3 {
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%);
+.tick-mark {
+  width: 100%;
+  border-radius: 2px;
+  transition: background 0.4s;
 }
 
-.number-6 {
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
+.tick.major .tick-mark {
+  height: 12px;
+  background: var(--tick-major);
 }
 
-.number-9 {
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
+.tick.minor .tick-mark {
+  height: 5px;
+  background: var(--tick-minor);
 }
 
-/* Common Hand Styles */
+/* ── Numbers ─────────────────────────────────────── */
+.num {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--num-color);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transition: color 0.4s;
+  letter-spacing: -0.02em;
+}
+
+/* ── Hands ───────────────────────────────────────── */
 .hand {
   position: absolute;
   left: 50%;
   bottom: 50%;
   transform-origin: bottom center;
-  border-radius: 10px;
+  border-radius: 6px 6px 2px 2px;
 }
 
-/* Hour Hand */
-.hour {
-  width: 8px;
-  height: 80px;
-  background-color: #222;
-  margin-left: -4px;
-}
-
-/* Minute Hand */
-.minute {
+.hand.hour {
   width: 6px;
-  height: 110px;
-  background-color: #444;
+  height: 70px;
   margin-left: -3px;
+  background: var(--hand-hour);
+  transition: background 0.4s;
 }
 
-/* Second Hand */
-.second {
-  width: 3px;
-  height: 130px;
-  background-color: red;
-  margin-left: -1.5px;
+.hand.minute {
+  width: 4px;
+  height: 98px;
+  margin-left: -2px;
+  background: var(--hand-min);
+  transition: background 0.4s;
 }
 
-/* Center Dot */
+.hand.second {
+  width: 2px;
+  height: 108px;
+  margin-left: -1px;
+  background: var(--hand-sec);
+  border-radius: 2px;
+}
+
+/* Second hand counterweight tail */
+.hand.second::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 28px;
+  background: var(--hand-sec);
+  border-radius: 2px;
+  left: 0;
+  bottom: -28px;
+}
+
+/* ── Center dot ──────────────────────────────────── */
 .center-dot {
-  width: 16px;
-  height: 16px;
-  background-color: #222;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
+  background: var(--dot-bg);
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  z-index: 10;
+  transition: background 0.4s;
+}
+
+/* ── Digital time ────────────────────────────────── */
+.time-display {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s;
+}
+
+/* ── Controls ────────────────────────────────────── */
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn[aria-pressed="true"] {
+  color: var(--hand-sec);
+  border-color: var(--hand-sec);
+}
+
+.btn-icon {
+  font-size: 13px;
 }

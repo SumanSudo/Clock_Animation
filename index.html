@@ -3,9 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clock Animation</title>
+    <title>Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    Clock Animation: Real Time Rotation Using System Time
+    <div class="page">
+      <div class="clock" id="clock">
+        <!-- Tick marks injected by JS -->
+        <!-- Numbers injected by JS -->
+
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+
+        <div class="center-dot"></div>
+      </div>
+
+      <div class="time-display" id="time-text">00:00:00</div>
+
+      <div class="controls">
+        <button class="btn" id="dark-toggle" aria-pressed="false">
+          <span class="btn-icon">🌙</span>
+          <span class="btn-label">Dark mode</span>
+        </button>
+        <button class="btn" id="smooth-toggle" aria-pressed="false">
+          <span class="btn-icon">〜</span>
+          <span class="btn-label">Smooth sweep</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="./js/script.js"></script>
   </body>
 </html>

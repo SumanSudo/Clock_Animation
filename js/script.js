@@ -1,4 +1,3 @@
-/* ── DOM refs ────────────────────────────────────── */
 const clockEl = document.getElementById("clock");
 const hourHand = document.getElementById("hour");
 const minHand = document.getElementById("minute");
@@ -6,12 +5,11 @@ const secHand = document.getElementById("second");
 const timeText = document.getElementById("time-text");
 const darkBtn = document.getElementById("dark-toggle");
 const smoothBtn = document.getElementById("smooth-toggle");
+const lightBtn = document.querySelector(".light-btn");
 
-/* ── State ───────────────────────────────────────── */
 let smooth = false;
 let dark = false;
 
-/* ── Build tick marks ────────────────────────────── */
 for (let i = 0; i < 60; i++) {
   const tick = document.createElement("div");
   tick.className = "tick" + (i % 5 === 0 ? " major" : " minor");
@@ -23,7 +21,6 @@ for (let i = 0; i < 60; i++) {
   clockEl.appendChild(tick);
 }
 
-/* ── Build hour numbers ──────────────────────────── */
 const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const RADIUS = 116; // distance from center
 
@@ -40,7 +37,6 @@ HOURS.forEach((n, i) => {
   clockEl.appendChild(el);
 });
 
-/* ── Rotate a hand ───────────────────────────────── */
 function setHand(el, degrees) {
   if (smooth) {
     // Smooth glide for hour and minute; fast-snap for second
@@ -54,7 +50,6 @@ function setHand(el, degrees) {
   el.style.transform = `rotate(${degrees}deg)`;
 }
 
-/* ── Main tick ───────────────────────────────────── */
 function tick() {
   const now = new Date();
   const ms = now.getMilliseconds();
@@ -71,7 +66,6 @@ function tick() {
   timeText.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 }
 
-/* ── Dark mode toggle ────────────────────────────── */
 darkBtn.addEventListener("click", () => {
   dark = !dark;
   document.body.classList.toggle("dark", dark);
@@ -82,12 +76,27 @@ darkBtn.addEventListener("click", () => {
     : "Dark mode";
 });
 
-/* ── Smooth sweep toggle ─────────────────────────── */
 smoothBtn.addEventListener("click", () => {
   smooth = !smooth;
   smoothBtn.setAttribute("aria-pressed", smooth);
 });
 
-/* ── Start ───────────────────────────────────────── */
+const colors = [
+  "#ffffff",
+  "#1a1a26",
+  "#ffd93d",
+  "#6bcB77",
+  "#4d96ff",
+  "#b983ff",
+  "#ff8fab",
+  "#ff9f1c",
+];
+let colorIndex = 0;
+
+lightBtn.addEventListener("click", () => {
+  clockEl.style.backgroundColor = colors[colorIndex];
+  colorIndex = (colorIndex + 1) % colors.length;
+});
+
 tick();
 setInterval(tick, 1000);

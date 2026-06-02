@@ -1,4 +1,3 @@
-/* ── Reset ───────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -7,7 +6,6 @@
   box-sizing: border-box;
 }
 
-/* ── Tokens ──────────────────────────────────────── */
 :root {
   --face-bg: #ffffff;
   --face-border: #d4d0c8;
@@ -40,7 +38,6 @@ body.dark {
   --btn-hover: #1e1e30;
 }
 
-/* ── Layout ──────────────────────────────────────── */
 body {
   min-height: 100vh;
   display: flex;
@@ -58,7 +55,6 @@ body {
   gap: 2rem;
 }
 
-/* ── Clock face ──────────────────────────────────── */
 .clock {
   width: 300px;
   height: 300px;
@@ -71,7 +67,6 @@ body {
     border-color 0.4s ease;
 }
 
-/* ── Tick marks ──────────────────────────────────── */
 .tick {
   position: absolute;
   left: 50%;
@@ -98,7 +93,6 @@ body {
   background: var(--tick-minor);
 }
 
-/* ── Numbers ─────────────────────────────────────── */
 .num {
   position: absolute;
   font-size: 12px;
@@ -114,7 +108,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* ── Hands ───────────────────────────────────────── */
 .hand {
   position: absolute;
   left: 50%;
@@ -147,7 +140,6 @@ body {
   border-radius: 2px;
 }
 
-/* Second hand counterweight tail */
 .hand.second::after {
   content: "";
   position: absolute;
@@ -159,7 +151,6 @@ body {
   bottom: -28px;
 }
 
-/* ── Center dot ──────────────────────────────────── */
 .center-dot {
   width: 11px;
   height: 11px;
@@ -173,7 +164,6 @@ body {
   transition: background 0.4s;
 }
 
-/* ── Digital time ────────────────────────────────── */
 .time-display {
   font-size: 15px;
   font-weight: 400;
@@ -183,7 +173,6 @@ body {
   transition: color 0.4s;
 }
 
-/* ── Controls ────────────────────────────────────── */
 .controls {
   display: flex;
   gap: 10px;
@@ -224,7 +213,7 @@ body {
   position: absolute;
   top: 70%;
   left: 36%;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--dot-bg);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 10px;
@@ -235,9 +224,19 @@ body {
   position: absolute;
   top: 60%;
   left: 43%;
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--dot-bg);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 18px;
   font-weight: 500;
+}
+
+.light-btn {
+  position: absolute;
+  top: -15px;
+  right: 45%;
+  width: 28px;
+  height: 15px;
+  background: var(--dot-bg);
+  border: solid 1px var(--btn-border);
 }

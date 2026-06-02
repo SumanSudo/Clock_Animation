@@ -219,3 +219,25 @@ body {
 .btn-icon {
   font-size: 13px;
 }
+
+.tag {
+  position: absolute;
+  top: 70%;
+  left: 36%;
+  color: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.tag-icon {
+  position: absolute;
+  top: 60%;
+  left: 43%;
+  color: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 500;
+}

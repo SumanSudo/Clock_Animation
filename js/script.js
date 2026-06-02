@@ -7,6 +7,11 @@ const darkBtn = document.getElementById("dark-toggle");
 const smoothBtn = document.getElementById("smooth-toggle");
 const lightBtn = document.querySelector(".light-btn");
 
+const tickSound = new Audio("./assets/tick.mp3");
+tickSound.volume = 1;
+tickSound.preload = "auto";
+let lastSecond = -1;
+
 let smooth = false;
 let dark = false;
 
@@ -62,8 +67,15 @@ function tick() {
   setHand(minHand, m * 6);
   setHand(secHand, s * 6);
 
-  const pad = (n) => String(Math.floor(n)).padStart(2, "0");
-  timeText.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  if (now.getSeconds() !== lastSecond) {
+    if (lastSecond !== -1) {
+      playTick();
+    }
+    lastSecond = now.getSeconds();
+
+    const pad = (n) => String(Math.floor(n)).padStart(2, "0");
+    timeText.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  }
 }
 
 darkBtn.addEventListener("click", () => {
@@ -98,5 +110,17 @@ lightBtn.addEventListener("click", () => {
   colorIndex = (colorIndex + 1) % colors.length;
 });
 
-tick();
-setInterval(tick, 1000);
+function playTick() {
+  tickSound.currentTime = 0;
+  tickSound.play().catch((err) => {
+    // prevents crash if browser blocks autoplay
+    console.log("Sound blocked until user interaction");
+  });
+}
+
+function loop() {
+  tick();
+  requestAnimationFrame(loop);
+}
+
+loop();

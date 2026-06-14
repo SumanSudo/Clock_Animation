@@ -6,6 +6,8 @@ const timeText = document.getElementById("time-text");
 const darkBtn = document.getElementById("dark-toggle");
 const smoothBtn = document.getElementById("smooth-toggle");
 const lightBtn = document.querySelector(".light-btn");
+const canvas = document.getElementById("clock-canvas");
+const ctx = canvas.getContext("2d");
 
 const tickSound = new Audio("./assets/tick.mp3");
 tickSound.volume = 1;
@@ -122,5 +124,43 @@ function loop() {
   tick();
   requestAnimationFrame(loop);
 }
+
+function drawPixel(x, y) {
+  ctx.fillRect(Math.floor(x), Math.floor(y), 1, 1);
+}
+
+function plotCirclePoints(xc, yc, x, y) {
+  drawPixel(xc + x, yc + y);
+  drawPixel(xc - x, yc + y);
+  drawPixel(xc + x, yc - y);
+  drawPixel(xc - x, yc - y);
+
+  drawPixel(xc + y, yc + x);
+  drawPixel(xc - y, yc + x);
+  drawPixel(xc + y, yc - x);
+  drawPixel(xc - y, yc - x);
+}
+
+function midpointCircle(xc, yc, r) {
+  let x = 0;
+  let y = r;
+  let p = 1 - r;
+
+  while (x <= y) {
+    plotCirclePoints(xc, yc, x, y);
+
+    x++;
+
+    if (p < 0) {
+      p += 2 * x + 1;
+    } else {
+      y--;
+      p += 2 * (x - y) + 1;
+    }
+  }
+}
+
+ctx.fillStyle = "var(--tick-major)";
+midpointCircle(150, 150, 148);
 
 loop();

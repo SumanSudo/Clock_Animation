@@ -240,3 +240,33 @@ body {
   background: var(--dot-bg);
   border: solid 1px var(--btn-border);
 }
+
+#clock-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* Keep all your existing CSS exactly as it is, just make sure this selector is updated at the bottom */
+
+#clock-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Moves it above the background face, but under numbers/hands */
+  pointer-events: none; /* Allows clicks to pass through to elements beneath it */
+}
+
+/* Ensure other absolute elements sit cleanly on top of the canvas layer */
+.tick,
+.num,
+.hand,
+.center-dot,
+.tag,
+.tag-icon,
+.light-btn {
+  z-index: 2;
+}
